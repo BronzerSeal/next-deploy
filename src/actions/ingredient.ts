@@ -33,17 +33,19 @@ export async function createIngredient(formData: FormData) {
     if (error instanceof ZodError) {
       return { error: error.errors.map((e) => e.message).join(", ") };
     }
-    console.error("Ошибка создания ингредиента: ", error);
-    return { error: "Ошибка создания ингредиента" };
+
+    console.error("Ошибка создания ингредиента:", error);
+    return { error: "Ошибка при создании ингредиента" };
   }
 }
 
 export async function getIngredients() {
   try {
     const ingredients = await prisma.ingredient.findMany();
+
     return { success: true, ingredients };
   } catch (error) {
-    console.error("Ошибка получение ингредиентов: ", error);
+    console.error("Ошибка получения ингредиентов:", error);
     return { error: "Ошибка при получении ингредиентов" };
   }
 }
@@ -53,9 +55,10 @@ export async function deleteIngredient(id: string) {
     const ingredient = await prisma.ingredient.delete({
       where: { id },
     });
+
     return { success: true, ingredient };
   } catch (error) {
-    console.error("Ошибка удаления ингредиента: ", error);
-    return { error: "Ошибка при удаления ингредиента" };
+    console.error("Ошибка удаления ингредиента:", error);
+    return { error: "Ошибка при удалении ингредиента" };
   }
 }
